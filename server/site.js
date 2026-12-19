@@ -67,7 +67,7 @@ module.exports=function site(app){
   const csv='﻿点位,物料,尺寸,分区,状态,逾期,打卡人,时间,说明\n'+pr.rows.map(x=>[x.id,x.material,x.size,x.zone,x.statusName,x.overdue?'逾期':'',x.worker,x.at,x.reason].map(v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n')+`\n\n合计,${pr.summary.total},已完成,${pr.summary.done},与效果图不符,${pr.summary.mismatch},待确认,${pr.summary.unclear},缺项,${pr.summary.missing},逾期,${pr.summary.overdue},完成率,${pr.summary.rate}%${pr.deadline?',搭建完成时间,'+pr.deadline.at.replace('T',' '):''}\n`;
   return {buffer:Buffer.from(csv,'utf8'),type:'text/csv; charset=utf-8',name:pr.project.code+'-施工进度.csv',download:true};},{raw:true});
  R('GET','/projects/:id/qr-sheet','',async({u,p,url})=>{const r=F.project(u,p.id);if(!(can(u,'site.manage')||can(u,'projects.edit')||(can(u,'projects.demo')&&r.demo)))fail(403,'无权打印打卡码');
-  const pl=planOf(r)||fail(400,'该项目还没有方案点位');const origin=(process.env.FN_PUBLIC_ORIGIN||'https://saig.timux.cn').replace(/\/+$/,'');
+  const pl=planOf(r)||fail(400,'该项目还没有方案点位');const origin=(process.env.FN_PUBLIC_ORIGIN||'https://jiangan-fengniao.timux.cn').replace(/\/+$/,'');
   const items=sitePoints(pl).map(x=>{const o=pointOut(x,pl.layout.zones);return {id:o.id,material:o.material,size:o.size,zone:o.zone,url:origin+app.ROOT+'/site-checkin/?t='+r.checkin_token+'&p='+encodeURIComponent(o.id)};});
   const j=await F.render.call('/qr-sheet',{title:r.code+' '+r.name,items});log(u.id,'checkin.qr',r.code,{points:items.length});
   return {buffer:Buffer.from(j.pdf,'base64'),type:'application/pdf',name:r.code+'-打卡二维码.pdf',download:url.searchParams.get('dl')==='1'};},{raw:true});
