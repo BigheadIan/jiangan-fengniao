@@ -1,0 +1,94 @@
+{
+  "name": "星河创意节 · 虚构报价 Q-027",
+  "taxMode": "exclusive",
+  "taxRate": "6",
+  "referenceTaxRate": "6",
+  "claimedTax": "134.10",
+  "claimedTotal": "2369.10",
+  "claimedUpper": "贰仟叁佰陆拾玖元壹角",
+  "prices": [
+    {
+      "material": "喷绘背景",
+      "unit": "㎡",
+      "price": "45.00"
+    },
+    {
+      "material": "导视牌",
+      "unit": "件",
+      "price": "80.00"
+    },
+    {
+      "material": "签到台",
+      "unit": "件",
+      "price": "350.00"
+    }
+  ],
+  "points": [
+    {
+      "id": "A01",
+      "material": "喷绘背景",
+      "width": "6",
+      "height": "3",
+      "qty": "1"
+    },
+    {
+      "id": "A02",
+      "material": "喷绘背景",
+      "width": "3",
+      "height": "2.5",
+      "qty": "2"
+    },
+    {
+      "id": "B01",
+      "material": "导视牌",
+      "qty": "5"
+    },
+    {
+      "id": "C01",
+      "material": "签到台",
+      "qty": "1"
+    }
+  ],
+  "items": [
+    {
+      "pointId": "A01",
+      "material": "喷绘背景",
+      "unit": "㎡",
+      "width": "6",
+      "height": "3",
+      "qty": "1",
+      "price": "45.00",
+      "claimedAmount": "810.00"
+    },
+    {
+      "pointId": "A02",
+      "material": "喷绘背景",
+      "unit": "㎡",
+      "width": "3",
+      "height": "2.5",
+      "qty": "2",
+      "price": "45.00",
+      "claimedAmount": "675.00"
+    },
+    {
+      "pointId": "B01",
+      "material": "导视牌",
+      "unit": "件",
+      "width": "",
+      "height": "",
+      "qty": "5",
+      "price": "80.00",
+      "claimedAmount": "400.00"
+    },
+    {
+      "pointId": "C01",
+      "material": "签到台",
+      "unit": "件",
+      "width": "",
+      "height": "",
+      "qty": "1",
+      "price": "350.00",
+      "claimedAmount": "350.00"
+    }
+  ]
+}

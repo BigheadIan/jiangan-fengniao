@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>#27 物料报价核算 · 离线原型</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#192b40;font:16px/1.55 system-ui,sans-serif}header{background:#152f49;color:white;padding:24px 3vw;display:flex;align-items:center;justify-content:space-between}h1{font-size:26px;margin:4px 0}.tag{color:#91d8cd;font-size:13px;letter-spacing:2px}.note{color:#53687e;font-size:14px}main{max-width:1800px;margin:auto;padding:20px 3vw}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}button,.file{border:1px solid #ccd7e2;border-radius:7px;padding:10px 15px;background:white;color:#183e60;font:inherit;cursor:pointer}button.primary{background:#087e79;color:white;border-color:#087e79}button:hover{filter:brightness(.94)}section{background:white;border:1px solid #dce4ed;border-radius:12px;padding:20px;margin-bottom:18px}h2{font-size:19px;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card{padding:18px 20px;background:white;border-radius:10px;border:1px solid #dae3ed}.value{font-size:27px;font-weight:700}.label{color:#62768b;font-size:14px}.wide{font-size:19px;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:14px}th{color:#557086;background:#f2f6fa;text-align:left}th,td{padding:8px 7px;border-bottom:1px solid #e5eaf0}input,select,textarea{font:inherit;border:1px solid #bccbd9;padding:7px;border-radius:5px;background:#fff;color:#142c44}td input{width:100%;min-width:55px}input:focus,textarea:focus{outline:2px solid #22a59c}td:first-child input{min-width:70px}label{font-size:14px}input.money{width:125px}.upper{width:360px}.scroll{overflow:auto}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.issue{border-left:3px solid #d78a36;background:#fff9ed;padding:8px 12px;margin:6px 0;font-size:14px}.ok{color:#08705b;background:#ecf8f2;padding:12px;border-radius:6px}.bad{color:#b34821}textarea{width:100%;height:300px;font:14px/1.5 monospace}details summary{cursor:pointer;font-weight:600}#status{font-size:14px;color:#805012}small{color:#61758b}a{color:#087e79}.hide{display:none}#report-summary{font-size:15px}.remove{padding:5px 8px;white-space:nowrap}.formula{background:#edf6f6;padding:12px;border-radius:6px;font-size:14px}@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}header{display:block}.upper{width:100%}}@media print{body{background:white}.bar,button,.edit-only{display:none}header{background:white;color:black}section{break-inside:avoid}main{padding:0}.cards{gap:5px}}
+</style></head><body><header><div><div class="tag">SAIG / ORDER 27 / OFFLINE PROTOTYPE</div><h1>物料清单与报价核算</h1><div>从点位到金额，每一处差异都有依据。</div></div><div>虚构资料 · 原型演示<br><small style="color:#c2d0de">直接打开文件使用，无需联网</small></div></header><main>
+<div class="bar"><button id="clean" class="primary">载入正确示例</button><button id="faults">载入五处错漏</button><button id="export">导出当前 JSON</button><label class="file">导入 JSON <input id="import" type="file" accept=".json,application/json" style="width:190px"></label><button id="report">导出核对报告</button><button id="guide">一页说明</button><span id="status" role="status"></span></div>
+<div class="cards"><div class="card"><div class="label">未税金额 / 元</div><div id="net" class="value">—</div></div><div class="card"><div class="label">税额 / 元</div><div id="tax" class="value">—</div></div><div class="card"><div class="label">价税合计 / 元</div><div id="total" class="value">—</div></div><div class="card"><div class="label">核对结果</div><div id="count" class="value">—</div></div></div>
+<section><h2>01 / 报价清单 <small>逐格修改，立即重算</small></h2><div class="bar"><label>单价口径 <select id="taxMode"><option value="exclusive">未税单价，另加税</option><option value="inclusive">含税单价，拆出税</option></select></label><label>税点 % <input id="taxRate" class="money" inputmode="decimal"></label><button id="add">新增物料行</button></div><div class="scroll"><table id="items"><thead><tr><th>点位</th><th>物料</th><th>单位</th><th>宽 / m</th><th>高 / m</th><th>数量</th><th>单价 / 元</th><th>原填金额</th><th>面积 / ㎡</th><th>重算 / 元</th><th>操作</th></tr></thead><tbody></tbody></table></div><div class="bar" style="margin-top:15px"><label>原填税额 <input id="claimedTax" class="money"></label><label>原填合计 <input id="claimedTotal" class="money"></label><label>原填大写 <input id="claimedUpper" class="upper"></label></div><div class="wide">重算大写：<strong id="upper">—</strong></div><div class="note">原填值独立保留，系统不会自动覆盖错误。修正后重新核对。</div></section>
+<section><h2>02 / 错漏核对 <span id="report-summary"></span></h2><div id="issues" aria-live="polite"></div></section>
+<section><h2>03 / 核对依据 <small>价格表与点位需求相互独立</small></h2><div class="split"><div><h3>示例价格表</h3><div id="prices"></div></div><div><h3>点位需求清单</h3><div id="points"></div></div></div><details class="edit-only"><summary>编辑价格表与点位需求（JSON）</summary><p class="note">仅在需求或价格依据变更时修改；不要为了消除报价错误而改依据。</p><textarea id="reference" aria-label="价格及点位 JSON"></textarea><button id="apply">应用依据</button></details></section>
+<section id="help" class="hide"><h2>一页说明 / #27 物料清单和报价自动核算</h2><p><b>用途：</b>核算活动物料报价，对照价格表与点位需求，提示漏项、数量/尺寸/单价差异、行金额、税额、合计及大写金额不一致。</p><p><b>使用：</b>①载入正确示例或导入 JSON；②修改报价行与原填金额；③查看核对依据及差异；④人工修正并导出 JSON / 核对报告。点位编号须唯一；同一点位多物料请分设 A01-1、A01-2。</p><div class="formula"><b>计算规则：</b>面积＝宽×高（米）；㎡行金额＝面积×数量×单价，件行金额＝数量×单价。每行四舍五入到分后求和。未税：税＝行金额合计×税点；含税：税＝含税合计×税点÷（1＋税点）；税在汇总层四舍五入到分。人民币简体财务大写取重算价税合计。</div><p><b>示例：</b>810＋675＋400＋350＝2235.00；6% 税＝134.10；合计＝2369.10；大写＝贰仟叁佰陆拾玖元壹角。</p><p><b>五处错漏演示：</b>宽度 6→5、导视单价 80→85、A02 原填金额 675→670、删除 C01、原填大写改成零元整。每处均需检出；差异可连带产生汇总提示，提示数不等于独立错误数。</p><p><b>范围：</b>全部资料虚构；仅支持人民币、单一汇总税点、㎡/件及 JSON；没有 OCR、Excel 导入、折扣、混合税率与发票处理。金额上限 999999999999.99；长宽及数量最多三位小数；价格/税点最多两位。非法数据会阻止汇总，数据不自动保存，关闭前请导出。未联网、未接入历史报价。最终税务口径与导师现场验收另行确认。</p><p><b>交付对应：</b>网页工具＋一页说明＋5 张关键截图，5 分钟演示；当前为可测试候选原型，不代表正式验收或比赛提交。</p></section>
+<footer class="note">原型假设：单一汇总税率、逐行四舍五入到分。价格和需求需由使用者确认；自动检查不判断市场价格是否合理。</footer></main><script>(function(root){
+'use strict';
+const MAX=99999999999999n;
+const labels={width:'宽度',height:'高度',qty:'数量',claimedTax:'原填税额',claimedTotal:'原填合计'};
+function fixed(v,d=2){
+ const s=String(v??'').trim();
+ if(!new RegExp('^\\d{1,12}(?:\\.\\d{1,'+d+'})?$').test(s))throw Error('须为非负十进制数，最多 '+d+' 位小数');
+ const [a,b='']=s.split('.');const n=BigInt(a)*10n**BigInt(d)+BigInt(b.padEnd(d,'0'));
+ if(n>MAX)throw Error('数值超出原型上限');return n;
+}
+const round=(n,d)=>(n+d/2n)/d;
+const money=n=>(n/100n).toString()+'.'+(n%100n).toString().padStart(2,'0');
+function upper(n){
+ if(typeof n!=='bigint'||n<0n||n>MAX)throw Error('金额超出 0–999999999999.99');
+ const digits='零壹贰叁肆伍陆柒捌玖',units=['','拾','佰','仟'];
+ function group(x){let s='',zero=false;for(let i=3;i>=0;i--){const v=Math.floor(x/10**i)%10;if(v){if(zero)s+='零';s+=digits[v]+units[i];zero=false;}else if(s)zero=true;}return s;}
+ let yuan=n/100n,s='',pending=false;const gs=[Number(yuan/100000000n),Number(yuan/10000n%10000n),Number(yuan%10000n)];
+ gs.forEach((g,i)=>{if(g){if(s&&(pending||g<1000))s+='零';s+=group(g)+['亿','万',''][i];pending=false;}else if(s)pending=true;});
+ s=(s||'零')+'元';const j=Number(n%100n/10n),f=Number(n%10n);
+ if(!j&&!f)return s+'整';if(j)s+=digits[j]+'角';else if(yuan&&f)s+='零';if(f)s+=digits[f]+'分';return s;
+}
+function normalizeUpper(s){return String(s??'').replace(/^人民币/,'').replace(/[\s,，]/g,'').replace(/圓|圆/g,'元').replace(/正$/,'整');}
+function audit(doc){
+ const issues=[],lines=[];const add=(code,where,message)=>issues.push({code,where,message});
+ if(!doc||!Array.isArray(doc.items)||!Array.isArray(doc.points)||!Array.isArray(doc.prices))return {valid:false,issues:[{code:'SCHEMA',where:'文件',message:'需要 items、points、prices 三个数组'}],lines:[],totals:null};
+ if(doc.items.length>500||doc.points.length>500||doc.prices.length>500)return {valid:false,issues:[{code:'LIMIT',where:'文件',message:'每张表最多 500 行'}],lines:[],totals:null};
+ let invalid=false;const fail=(where,e)=>{invalid=true;add('INVALID',where,e.message);};
+ const prices=new Map(),points=new Map();
+ doc.prices.forEach((p,i)=>{try{if(!p||!p.material||!['㎡','件'].includes(p.unit))throw Error('物料名或计价单位无效');if(prices.has(p.material))throw Error('价格表物料重复');prices.set(p.material,{...p,cents:fixed(p.price)});}catch(e){fail('价格表 '+(i+1),e);}});
+ doc.points.forEach((p,i)=>{try{if(!p||!p.id||!p.material)throw Error('点位编号或物料缺失');if(points.has(p.id))throw Error('点位编号重复');const price=prices.get(p.material);if(!price)throw Error('物料不在价格表');for(const k of price.unit==='㎡'?['width','height','qty']:['qty'])if(!fixed(p[k],3))throw Error(labels[k]+' 必须大于零');points.set(p.id,p);}catch(e){fail('点位表 '+(i+1),e);}});
+ let rate;try{rate=fixed(doc.taxRate);if(rate>10000n)throw Error('税点须介于 0–100%');if(!['exclusive','inclusive'].includes(doc.taxMode))throw Error('请选择含税或未税单价');}catch(e){fail('税点',e);}
+ if(!doc.items.length)fail('报价清单',Error('清单不能为空'));
+ let sum=0n;const seen=new Set();
+ doc.items.forEach((r,i)=>{
+  const where='第 '+(i+1)+' 行 / '+(r?.pointId||'无点位');
+  try{
+   if(!r||!r.pointId||!r.material)throw Error('点位和物料必填');
+   if(seen.has(r.pointId))add('DUPLICATE',where,'点位重复；每个点位/物料请使用独立编号');seen.add(r.pointId);
+   const p=prices.get(r.material),expected=points.get(r.pointId);
+   if(!p)throw Error('物料未列入价格表');
+   if(!expected)add('UNKNOWN_POINT',where,'点位不在需求清单');
+   else{
+    if(expected.material!==r.material)add('MATERIAL',where,'物料应为 '+expected.material);
+    for(const k of p.unit==='㎡'?['width','height','qty']:['qty'])if(fixed(r[k],3)!==fixed(expected[k],3))add('POINT_'+k.toUpperCase(),where,labels[k]+' 与点位清单不符，应为 '+expected[k]);
+   }
+   if(r.unit!==p.unit)add('UNIT',where,'计价单位应为 '+p.unit);
+   const qty=fixed(r.qty,3),price=fixed(r.price);if(!qty)throw Error('数量必须大于零');
+   if(price!==p.cents)add('PRICE',where,'单价与价格表不符，应为 '+money(p.cents));
+   let amount,area='—';
+   if(p.unit==='㎡'){const w=fixed(r.width,3),h=fixed(r.height,3);if(!w||!h)throw Error('长宽必须大于零');const a=w*h;area=(a/1000000n)+'.'+(a%1000000n).toString().padStart(6,'0');amount=round(a*qty*price,1000000000n);}
+   else amount=round(qty*price,1000n);
+   if(amount>MAX)throw Error('行金额超出上限');
+   if(fixed(r.claimedAmount)!==amount)add('LINE_TOTAL',where,'填写金额 '+r.claimedAmount+'；重算应为 '+money(amount));
+   sum+=amount;lines.push({index:i,pointId:r.pointId,area,amount:money(amount)});
+  }catch(e){fail(where,e);}
+ });
+ for(const [id,p] of points)if(!seen.has(id))add('MISSING_POINT',id,'漏项：'+p.material+'，需求数量 '+p.qty);
+ let totals=null;
+ if(!invalid){try{
+  const tax=doc.taxMode==='exclusive'?round(sum*rate,10000n):round(sum*rate,10000n+rate);
+  const net=doc.taxMode==='exclusive'?sum:sum-tax,total=net+tax;
+  if(total>MAX)throw Error('总额超出上限');
+  totals={net:money(net),tax:money(tax),total:money(total),upper:upper(total)};
+  for(const [k,v] of [['claimedTax',tax],['claimedTotal',total]])if(fixed(doc[k])!==v)add(k==='claimedTax'?'TAX_TOTAL':'GRAND_TOTAL','汇总',labels[k]+' 与重算结果不符，应为 '+money(v));
+  if(!String(doc.claimedUpper??'').trim())add('UPPER_MISSING','汇总','请填写原报价单大写金额以核对');
+  else if(normalizeUpper(doc.claimedUpper)!==upper(total))add('UPPER','汇总','大写金额不一致，应为 '+upper(total));
+ }catch(e){fail('汇总',e);totals=null;}}
+ return {valid:!invalid,issues,lines,totals};
+}
+const api={fixed,round,money,upper,normalizeUpper,audit};if(typeof module!=='undefined')module.exports=api;else root.QuoteCore=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>const CLEAN={"name": "星河创意节 · 虚构报价 Q-027", "taxMode": "exclusive", "taxRate": "6", "claimedTax": "134.10", "claimedTotal": "2369.10", "claimedUpper": "贰仟叁佰陆拾玖元壹角", "prices": [{"material": "喷绘背景", "unit": "㎡", "price": "45.00"}, {"material": "导视牌", "unit": "件", "price": "80.00"}, {"material": "签到台", "unit": "件", "price": "350.00"}], "points": [{"id": "A01", "material": "喷绘背景", "width": "6", "height": "3", "qty": "1"}, {"id": "A02", "material": "喷绘背景", "width": "3", "height": "2.5", "qty": "2"}, {"id": "B01", "material": "导视牌", "qty": "5"}, {"id": "C01", "material": "签到台", "qty": "1"}], "items": [{"pointId": "A01", "material": "喷绘背景", "unit": "㎡", "width": "6", "height": "3", "qty": "1", "price": "45.00", "claimedAmount": "810.00"}, {"pointId": "A02", "material": "喷绘背景", "unit": "㎡", "width": "3", "height": "2.5", "qty": "2", "price": "45.00", "claimedAmount": "675.00"}, {"pointId": "B01", "material": "导视牌", "unit": "件", "width": "", "height": "", "qty": "5", "price": "80.00", "claimedAmount": "400.00"}, {"pointId": "C01", "material": "签到台", "unit": "件", "width": "", "height": "", "qty": "1", "price": "350.00", "claimedAmount": "350.00"}]};</script><script>'use strict';
+let doc=structuredClone(CLEAN),result;
+const $=id=>document.getElementById(id),fields=['pointId','material','unit','width','height','qty','price','claimedAmount'];
+function cell(tr,text,tag='td'){const el=document.createElement(tag);el.textContent=text;tr.append(el);return el;}
+function refs(){for(const [id,rows,keys] of [['prices',doc.prices,['material','unit','price']],['points',doc.points,['id','material','width','height','qty']]]){const t=document.createElement('table');const head=document.createElement('tr');(id==='prices'?['物料','单位','单价 / 元']:['点位','物料','宽','高','数量']).forEach(v=>cell(head,v,'th'));t.append(head);for(const r of rows){const tr=document.createElement('tr');keys.forEach(k=>cell(tr,r[k]??'—'));t.append(tr);}$(id).replaceChildren(t);}$('reference').value=JSON.stringify({prices:doc.prices,points:doc.points},null,2);}
+function render(){for(const k of ['taxMode','taxRate','claimedTax','claimedTotal','claimedUpper'])$(k).value=doc[k]??'';const tbody=$('items').querySelector('tbody');tbody.replaceChildren();doc.items.forEach((r,i)=>{const tr=document.createElement('tr');for(const k of fields){const td=document.createElement('td'),input=document.createElement('input');input.value=r[k]??'';input.setAttribute('aria-label','第'+(i+1)+'行 '+k);input.dataset.field=k;input.addEventListener('input',()=>{r[k]=input.value;recalc();});td.append(input);tr.append(td);}cell(tr,'').className='area';cell(tr,'').className='amount';const td=cell(tr,'');const b=document.createElement('button');b.textContent='删除';b.className='remove';b.setAttribute('aria-label','删除第'+(i+1)+'行');b.onclick=()=>{doc.items.splice(i,1);render();};td.append(b);tbody.append(tr);});refs();recalc();}
+function recalc(){result=QuoteCore.audit(doc);for(const k of ['net','tax','total','upper'])$(k).textContent=result.totals?.[k]??'—';$('count').textContent=result.issues.length?result.issues.length+' 项提示':'核对一致';$('count').classList.toggle('bad',!!result.issues.length);$('report-summary').textContent=result.valid?'重算已完成':'数据不完整，暂不出汇总';const wrap=$('issues');wrap.replaceChildren();if(!result.issues.length){const d=document.createElement('div');d.className='ok';d.textContent='本次检查未发现差异。金额、大小写与点位清单一致。';wrap.append(d);}for(const x of result.issues){const d=document.createElement('div');d.className='issue';d.dataset.code=x.code;d.textContent=x.where+' · '+x.message;wrap.append(d);}document.querySelectorAll('#items tbody tr').forEach((tr,i)=>{const l=result.lines.find(l=>l.index===i);tr.querySelector('.area').textContent=l?.area??'—';tr.querySelector('.amount').textContent=l?.amount??'无效';});}
+for(const k of ['taxMode','taxRate','claimedTax','claimedTotal','claimedUpper'])$(k).addEventListener('input',()=>{doc[k]=$(k).value;recalc();});
+$('clean').onclick=()=>{doc=structuredClone(CLEAN);$('status').textContent='已载入虚构正确示例';render();};
+$('faults').onclick=()=>{doc=structuredClone(CLEAN);doc.items[0].width='5';doc.items[1].claimedAmount='670';doc.items[2].price='85';doc.items.pop();doc.claimedUpper='零元整';$('status').textContent='已注入 5 处独立错漏，请逐项检查';render();};
+$('add').onclick=()=>{doc.items.push({pointId:'',material:'',unit:'件',width:'',height:'',qty:'1',price:'0',claimedAmount:'0'});render();};
+$('apply').onclick=()=>{try{const r=JSON.parse($('reference').value);const candidate={...doc,prices:r.prices,points:r.points};const a=QuoteCore.audit(candidate);if(!a.valid)throw Error(a.issues.filter(x=>['INVALID','SCHEMA','LIMIT'].includes(x.code)).map(x=>x.where+': '+x.message).join('；'));doc=candidate;refs();recalc();$('status').textContent='核对依据已更新';}catch(e){$('status').textContent='未应用：'+e.message;}};
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('export').onclick=()=>download('quote27.json',JSON.stringify(doc,null,2),'application/json');
+$('report').onclick=()=>download('quote27-report.txt',['#27 报价核对报告（虚构原型）',new Date().toISOString(),'计算规则：逐行四舍五入到分，单一汇总税点',JSON.stringify(result,null,2)].join('\n'),'text/plain');
+$('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1000000)throw Error('文件超过 1 MB');const candidate=JSON.parse(await f.text());const a=QuoteCore.audit(candidate);if(!a.valid)throw Error(a.issues.filter(x=>['INVALID','SCHEMA','LIMIT'].includes(x.code)).map(x=>x.where+': '+x.message).join('；'));doc=candidate;render();$('status').textContent='已导入；原填值保留，请查看差异';}catch(err){$('status').textContent='导入失败，保留原资料：'+err.message;}e.target.value='';};
+$('guide').onclick=()=>{$('help').classList.toggle('hide');if(!$('help').classList.contains('hide'))$('help').scrollIntoView({behavior:'smooth'});};
+render();
+</script></body></html>

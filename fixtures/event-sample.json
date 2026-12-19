@@ -1,0 +1,893 @@
+{
+ "name": "江城灵感日 · 活动物料（模拟数据，非真实报价）",
+ "taxMode": "exclusive",
+ "taxRate": "6",
+ "referenceTaxRate": "6",
+ "claimedTax": "748.23",
+ "claimedTotal": "13218.7",
+ "claimedUpper": "人民币壹万叁仟贰佰壹拾捌元柒角",
+ "prices": [
+  {
+   "material": "喷绘背景画面",
+   "unit": "㎡",
+   "price": "28.6"
+  },
+  {
+   "material": "桁架租赁",
+   "unit": "㎡",
+   "price": "22.5"
+  },
+  {
+   "material": "导视牌",
+   "unit": "件",
+   "price": "38"
+  },
+  {
+   "material": "铝合金易拉宝",
+   "unit": "件",
+   "price": "148"
+  },
+  {
+   "material": "门型展架",
+   "unit": "件",
+   "price": "82"
+  },
+  {
+   "material": "X展架",
+   "unit": "件",
+   "price": "88"
+  },
+  {
+   "material": "签到台",
+   "unit": "件",
+   "price": "168"
+  },
+  {
+   "material": "签到台前贴",
+   "unit": "㎡",
+   "price": "42.8"
+  },
+  {
+   "material": "分流桌牌",
+   "unit": "件",
+   "price": "19.5"
+  },
+  {
+   "material": "工作证",
+   "unit": "件",
+   "price": "19.8"
+  },
+  {
+   "material": "来宾胸卡",
+   "unit": "件",
+   "price": "8.6"
+  },
+  {
+   "material": "活动折页",
+   "unit": "件",
+   "price": "1.35"
+  },
+  {
+   "material": "资料袋",
+   "unit": "件",
+   "price": "8.9"
+  },
+  {
+   "material": "地面箭头贴",
+   "unit": "件",
+   "price": "12.5"
+  },
+  {
+   "material": "临时墙贴",
+   "unit": "件",
+   "price": "46"
+  },
+  {
+   "material": "展区标题画面",
+   "unit": "㎡",
+   "price": "112.5"
+  },
+  {
+   "material": "产品展签",
+   "unit": "件",
+   "price": "4.5"
+  },
+  {
+   "material": "议程展板",
+   "unit": "件",
+   "price": "112"
+  },
+  {
+   "material": "迎宾地毯",
+   "unit": "㎡",
+   "price": "22.8"
+  },
+  {
+   "material": "礼仪绶带",
+   "unit": "件",
+   "price": "15.6"
+  },
+  {
+   "material": "彩印横幅",
+   "unit": "件",
+   "price": "64"
+  },
+  {
+   "material": "咨询桌",
+   "unit": "件",
+   "price": "78"
+  },
+  {
+   "material": "签到簿",
+   "unit": "件",
+   "price": "28"
+  },
+  {
+   "material": "手持拍照牌",
+   "unit": "件",
+   "price": "25.6"
+  },
+  {
+   "material": "合影区喷绘",
+   "unit": "㎡",
+   "price": "24.8"
+  },
+  {
+   "material": "楼层指引贴",
+   "unit": "㎡",
+   "price": "39.9"
+  }
+ ],
+ "points": [
+  {
+   "id": "P01-01",
+   "material": "迎宾地毯",
+   "width": "7.5",
+   "height": "1.8",
+   "qty": "1"
+  },
+  {
+   "id": "P01-02",
+   "material": "门型展架",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "2"
+  },
+  {
+   "id": "P01-03",
+   "material": "导视牌",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "2"
+  },
+  {
+   "id": "P01-04",
+   "material": "彩印横幅",
+   "width": "4.8",
+   "height": "0.7",
+   "qty": "1"
+  },
+  {
+   "id": "P02-01",
+   "material": "导视牌",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "2"
+  },
+  {
+   "id": "P02-02",
+   "material": "楼层指引贴",
+   "width": "0.635",
+   "height": "0.425",
+   "qty": "3"
+  },
+  {
+   "id": "P02-03",
+   "material": "地面箭头贴",
+   "width": "0.4",
+   "height": "0.2",
+   "qty": "6"
+  },
+  {
+   "id": "P03-01",
+   "material": "喷绘背景画面",
+   "width": "5.6",
+   "height": "2.8",
+   "qty": "1"
+  },
+  {
+   "id": "P03-02",
+   "material": "签到台",
+   "width": "1.2",
+   "height": "0.6",
+   "qty": "3"
+  },
+  {
+   "id": "P03-03",
+   "material": "签到台前贴",
+   "width": "1.18",
+   "height": "0.68",
+   "qty": "3"
+  },
+  {
+   "id": "P03-04",
+   "material": "分流桌牌",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "3"
+  },
+  {
+   "id": "P03-05",
+   "material": "签到簿",
+   "width": "0.21",
+   "height": "0.297",
+   "qty": "3"
+  },
+  {
+   "id": "P03-06",
+   "material": "来宾胸卡",
+   "width": "0.07",
+   "height": "0.111",
+   "qty": "200"
+  },
+  {
+   "id": "P03-07",
+   "material": "活动折页",
+   "width": "0.21",
+   "height": "0.285",
+   "qty": "200"
+  },
+  {
+   "id": "P03-08",
+   "material": "资料袋",
+   "width": "0.35",
+   "height": "0.4",
+   "qty": "200"
+  },
+  {
+   "id": "P04-01",
+   "material": "工作证",
+   "width": "0.054",
+   "height": "0.086",
+   "qty": "24"
+  },
+  {
+   "id": "P04-02",
+   "material": "礼仪绶带",
+   "width": "0.14",
+   "height": "1.8",
+   "qty": "4"
+  },
+  {
+   "id": "P04-03",
+   "material": "分流桌牌",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "1"
+  },
+  {
+   "id": "P05-01",
+   "material": "合影区喷绘",
+   "width": "4.75",
+   "height": "2.65",
+   "qty": "1"
+  },
+  {
+   "id": "P05-02",
+   "material": "手持拍照牌",
+   "width": "0.45",
+   "height": "0.3",
+   "qty": "8"
+  },
+  {
+   "id": "P05-03",
+   "material": "地面箭头贴",
+   "width": "0.4",
+   "height": "0.2",
+   "qty": "4"
+  },
+  {
+   "id": "P06-01",
+   "material": "议程展板",
+   "width": "0.8",
+   "height": "1.2",
+   "qty": "2"
+  },
+  {
+   "id": "P06-02",
+   "material": "铝合金易拉宝",
+   "width": "0.8",
+   "height": "2",
+   "qty": "2"
+  },
+  {
+   "id": "P06-03",
+   "material": "导视牌",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "1"
+  },
+  {
+   "id": "P07-01",
+   "material": "喷绘背景画面",
+   "width": "9.6",
+   "height": "3.6",
+   "qty": "1"
+  },
+  {
+   "id": "P07-02",
+   "material": "桁架租赁",
+   "width": "9.6",
+   "height": "3.6",
+   "qty": "1"
+  },
+  {
+   "id": "P07-03",
+   "material": "展区标题画面",
+   "width": "1.25",
+   "height": "2.35",
+   "qty": "2"
+  },
+  {
+   "id": "P08-01",
+   "material": "展区标题画面",
+   "width": "1.6",
+   "height": "0.55",
+   "qty": "4"
+  },
+  {
+   "id": "P08-02",
+   "material": "产品展签",
+   "width": "0.15",
+   "height": "0.1",
+   "qty": "32"
+  },
+  {
+   "id": "P08-03",
+   "material": "X展架",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "4"
+  },
+  {
+   "id": "P08-04",
+   "material": "议程展板",
+   "width": "0.8",
+   "height": "1.2",
+   "qty": "4"
+  },
+  {
+   "id": "P09-01",
+   "material": "合影区喷绘",
+   "width": "3.8",
+   "height": "2.4",
+   "qty": "1"
+  },
+  {
+   "id": "P09-02",
+   "material": "铝合金易拉宝",
+   "width": "0.8",
+   "height": "2",
+   "qty": "1"
+  },
+  {
+   "id": "P09-03",
+   "material": "分流桌牌",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "2"
+  },
+  {
+   "id": "P10-01",
+   "material": "临时墙贴",
+   "width": "0.8",
+   "height": "0.45",
+   "qty": "3"
+  },
+  {
+   "id": "P10-02",
+   "material": "门型展架",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "1"
+  },
+  {
+   "id": "P10-03",
+   "material": "分流桌牌",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "3"
+  },
+  {
+   "id": "P11-01",
+   "material": "咨询桌",
+   "width": "1",
+   "height": "0.5",
+   "qty": "2"
+  },
+  {
+   "id": "P11-02",
+   "material": "X展架",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "1"
+  },
+  {
+   "id": "P11-03",
+   "material": "分流桌牌",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "1"
+  },
+  {
+   "id": "P12-01",
+   "material": "导视牌",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "2"
+  },
+  {
+   "id": "P12-02",
+   "material": "地面箭头贴",
+   "width": "0.4",
+   "height": "0.2",
+   "qty": "5"
+  },
+  {
+   "id": "P12-03",
+   "material": "楼层指引贴",
+   "width": "0.55",
+   "height": "0.38",
+   "qty": "2"
+  },
+  {
+   "id": "P12-04",
+   "material": "铝合金易拉宝",
+   "width": "0.8",
+   "height": "2",
+   "qty": "1"
+  }
+ ],
+ "items": [
+  {
+   "pointId": "P01-01",
+   "material": "迎宾地毯",
+   "unit": "㎡",
+   "width": "7.5",
+   "height": "1.8",
+   "qty": "1",
+   "price": "22.8",
+   "claimedAmount": "307.8"
+  },
+  {
+   "pointId": "P01-02",
+   "material": "门型展架",
+   "unit": "件",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "2",
+   "price": "82",
+   "claimedAmount": "164"
+  },
+  {
+   "pointId": "P01-03",
+   "material": "导视牌",
+   "unit": "件",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "2",
+   "price": "38",
+   "claimedAmount": "76"
+  },
+  {
+   "pointId": "P01-04",
+   "material": "彩印横幅",
+   "unit": "件",
+   "width": "4.8",
+   "height": "0.7",
+   "qty": "1",
+   "price": "64",
+   "claimedAmount": "64"
+  },
+  {
+   "pointId": "P02-01",
+   "material": "导视牌",
+   "unit": "件",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "2",
+   "price": "38",
+   "claimedAmount": "76"
+  },
+  {
+   "pointId": "P02-02",
+   "material": "楼层指引贴",
+   "unit": "㎡",
+   "width": "0.635",
+   "height": "0.425",
+   "qty": "3",
+   "price": "39.9",
+   "claimedAmount": "32.3"
+  },
+  {
+   "pointId": "P02-03",
+   "material": "地面箭头贴",
+   "unit": "件",
+   "width": "0.4",
+   "height": "0.2",
+   "qty": "6",
+   "price": "12.5",
+   "claimedAmount": "75"
+  },
+  {
+   "pointId": "P03-01",
+   "material": "喷绘背景画面",
+   "unit": "㎡",
+   "width": "5.6",
+   "height": "2.8",
+   "qty": "1",
+   "price": "28.6",
+   "claimedAmount": "448.45"
+  },
+  {
+   "pointId": "P03-02",
+   "material": "签到台",
+   "unit": "件",
+   "width": "1.2",
+   "height": "0.6",
+   "qty": "3",
+   "price": "168",
+   "claimedAmount": "504"
+  },
+  {
+   "pointId": "P03-03",
+   "material": "签到台前贴",
+   "unit": "㎡",
+   "width": "1.18",
+   "height": "0.68",
+   "qty": "3",
+   "price": "42.8",
+   "claimedAmount": "103.03"
+  },
+  {
+   "pointId": "P03-04",
+   "material": "分流桌牌",
+   "unit": "件",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "3",
+   "price": "19.5",
+   "claimedAmount": "58.5"
+  },
+  {
+   "pointId": "P03-05",
+   "material": "签到簿",
+   "unit": "件",
+   "width": "0.21",
+   "height": "0.297",
+   "qty": "3",
+   "price": "28",
+   "claimedAmount": "84"
+  },
+  {
+   "pointId": "P03-06",
+   "material": "来宾胸卡",
+   "unit": "件",
+   "width": "0.07",
+   "height": "0.111",
+   "qty": "200",
+   "price": "8.6",
+   "claimedAmount": "1720"
+  },
+  {
+   "pointId": "P03-07",
+   "material": "活动折页",
+   "unit": "件",
+   "width": "0.21",
+   "height": "0.285",
+   "qty": "200",
+   "price": "1.35",
+   "claimedAmount": "270"
+  },
+  {
+   "pointId": "P03-08",
+   "material": "资料袋",
+   "unit": "件",
+   "width": "0.35",
+   "height": "0.4",
+   "qty": "200",
+   "price": "8.9",
+   "claimedAmount": "1780"
+  },
+  {
+   "pointId": "P04-01",
+   "material": "工作证",
+   "unit": "件",
+   "width": "0.054",
+   "height": "0.086",
+   "qty": "24",
+   "price": "19.8",
+   "claimedAmount": "475.2"
+  },
+  {
+   "pointId": "P04-02",
+   "material": "礼仪绶带",
+   "unit": "件",
+   "width": "0.14",
+   "height": "1.8",
+   "qty": "4",
+   "price": "15.6",
+   "claimedAmount": "62.4"
+  },
+  {
+   "pointId": "P04-03",
+   "material": "分流桌牌",
+   "unit": "件",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "1",
+   "price": "19.5",
+   "claimedAmount": "19.5"
+  },
+  {
+   "pointId": "P05-01",
+   "material": "合影区喷绘",
+   "unit": "㎡",
+   "width": "4.75",
+   "height": "2.65",
+   "qty": "1",
+   "price": "24.8",
+   "claimedAmount": "312.17"
+  },
+  {
+   "pointId": "P05-02",
+   "material": "手持拍照牌",
+   "unit": "件",
+   "width": "0.45",
+   "height": "0.3",
+   "qty": "8",
+   "price": "25.6",
+   "claimedAmount": "204.8"
+  },
+  {
+   "pointId": "P05-03",
+   "material": "地面箭头贴",
+   "unit": "件",
+   "width": "0.4",
+   "height": "0.2",
+   "qty": "4",
+   "price": "12.5",
+   "claimedAmount": "50"
+  },
+  {
+   "pointId": "P06-01",
+   "material": "议程展板",
+   "unit": "件",
+   "width": "0.8",
+   "height": "1.2",
+   "qty": "2",
+   "price": "112",
+   "claimedAmount": "224"
+  },
+  {
+   "pointId": "P06-02",
+   "material": "铝合金易拉宝",
+   "unit": "件",
+   "width": "0.8",
+   "height": "2",
+   "qty": "2",
+   "price": "148",
+   "claimedAmount": "296"
+  },
+  {
+   "pointId": "P06-03",
+   "material": "导视牌",
+   "unit": "件",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "1",
+   "price": "38",
+   "claimedAmount": "38"
+  },
+  {
+   "pointId": "P07-01",
+   "material": "喷绘背景画面",
+   "unit": "㎡",
+   "width": "9.6",
+   "height": "3.6",
+   "qty": "1",
+   "price": "28.6",
+   "claimedAmount": "988.42"
+  },
+  {
+   "pointId": "P07-02",
+   "material": "桁架租赁",
+   "unit": "㎡",
+   "width": "9.6",
+   "height": "3.6",
+   "qty": "1",
+   "price": "22.5",
+   "claimedAmount": "777.6"
+  },
+  {
+   "pointId": "P07-03",
+   "material": "展区标题画面",
+   "unit": "㎡",
+   "width": "1.25",
+   "height": "2.35",
+   "qty": "2",
+   "price": "112.5",
+   "claimedAmount": "660.94"
+  },
+  {
+   "pointId": "P08-01",
+   "material": "展区标题画面",
+   "unit": "㎡",
+   "width": "1.6",
+   "height": "0.55",
+   "qty": "4",
+   "price": "112.5",
+   "claimedAmount": "396"
+  },
+  {
+   "pointId": "P08-02",
+   "material": "产品展签",
+   "unit": "件",
+   "width": "0.15",
+   "height": "0.1",
+   "qty": "32",
+   "price": "4.5",
+   "claimedAmount": "144"
+  },
+  {
+   "pointId": "P08-03",
+   "material": "X展架",
+   "unit": "件",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "4",
+   "price": "88",
+   "claimedAmount": "352"
+  },
+  {
+   "pointId": "P08-04",
+   "material": "议程展板",
+   "unit": "件",
+   "width": "0.8",
+   "height": "1.2",
+   "qty": "4",
+   "price": "112",
+   "claimedAmount": "448"
+  },
+  {
+   "pointId": "P09-01",
+   "material": "合影区喷绘",
+   "unit": "㎡",
+   "width": "3.8",
+   "height": "2.4",
+   "qty": "1",
+   "price": "24.8",
+   "claimedAmount": "226.18"
+  },
+  {
+   "pointId": "P09-02",
+   "material": "铝合金易拉宝",
+   "unit": "件",
+   "width": "0.8",
+   "height": "2",
+   "qty": "1",
+   "price": "148",
+   "claimedAmount": "148"
+  },
+  {
+   "pointId": "P09-03",
+   "material": "分流桌牌",
+   "unit": "件",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "2",
+   "price": "19.5",
+   "claimedAmount": "39"
+  },
+  {
+   "pointId": "P10-01",
+   "material": "临时墙贴",
+   "unit": "件",
+   "width": "0.8",
+   "height": "0.45",
+   "qty": "3",
+   "price": "46",
+   "claimedAmount": "138"
+  },
+  {
+   "pointId": "P10-02",
+   "material": "门型展架",
+   "unit": "件",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "1",
+   "price": "82",
+   "claimedAmount": "82"
+  },
+  {
+   "pointId": "P10-03",
+   "material": "分流桌牌",
+   "unit": "件",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "3",
+   "price": "19.5",
+   "claimedAmount": "58.5"
+  },
+  {
+   "pointId": "P11-01",
+   "material": "咨询桌",
+   "unit": "件",
+   "width": "1",
+   "height": "0.5",
+   "qty": "2",
+   "price": "78",
+   "claimedAmount": "156"
+  },
+  {
+   "pointId": "P11-02",
+   "material": "X展架",
+   "unit": "件",
+   "width": "0.8",
+   "height": "1.8",
+   "qty": "1",
+   "price": "88",
+   "claimedAmount": "88"
+  },
+  {
+   "pointId": "P11-03",
+   "material": "分流桌牌",
+   "unit": "件",
+   "width": "0.15",
+   "height": "0.21",
+   "qty": "1",
+   "price": "19.5",
+   "claimedAmount": "19.5"
+  },
+  {
+   "pointId": "P12-01",
+   "material": "导视牌",
+   "unit": "件",
+   "width": "0.6",
+   "height": "0.9",
+   "qty": "2",
+   "price": "38",
+   "claimedAmount": "76"
+  },
+  {
+   "pointId": "P12-02",
+   "material": "地面箭头贴",
+   "unit": "件",
+   "width": "0.4",
+   "height": "0.2",
+   "qty": "5",
+   "price": "12.5",
+   "claimedAmount": "62.5"
+  },
+  {
+   "pointId": "P12-03",
+   "material": "楼层指引贴",
+   "unit": "㎡",
+   "width": "0.55",
+   "height": "0.38",
+   "qty": "2",
+   "price": "39.9",
+   "claimedAmount": "16.68"
+  },
+  {
+   "pointId": "P12-04",
+   "material": "铝合金易拉宝",
+   "unit": "件",
+   "width": "0.8",
+   "height": "2",
+   "qty": "1",
+   "price": "148",
+   "claimedAmount": "148"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "method": "Python Decimal ROUND_HALF_UP, independent of JS engine; uppercase strings authored separately",
+  "lines": [
+    {
+      "pointId": "P01",
+      "area": "5.0000",
+      "raw": "298.000000",
+      "rounded": "298.00"
+    },
+    {
+      "pointId": "P02",
+      "area": "1",
+      "raw": "269.40",
+      "rounded": "269.40"
+    },
+    {
+      "pointId": "P03",
+      "area": "3.3000",
+      "raw": "183.645000",
+      "rounded": "183.65"
+    },
+    {
+      "pointId": "P04",
+      "area": "1",
+      "raw": "72.48",
+      "rounded": "72.48"
+    }
+  ],
+  "exclusive": {
+    "net": "823.53",
+    "tax": "74.12",
+    "total": "897.65",
+    "upper": "捌佰玖拾柒元陆角伍分"
+  },
+  "inclusive": {
+    "net": "755.53",
+    "tax": "68.00",
+    "total": "823.53",
+    "upper": "捌佰贰拾叁元伍角叁分"
+  }
+}

@@ -1,0 +1,10 @@
+data/
+dist/
+*.db
+*.db-*
+*.local.json
+.env*
+node_modules/
+__pycache__/
+.DS_Store
+samples/print29/designs/

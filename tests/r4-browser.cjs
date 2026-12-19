@@ -1,0 +1,51 @@
+// r4 end-to-end browser test against a running local server (server/app.js with a mock AI endpoint).
+// Usage: PLAYWRIGHT_MODULE=... R4_BASE=http://127.0.0.1:8788/jiangan-fengniao/material-quote-audit R4_ACCOUNTS=/path/demo-accounts.local.json node tests/r4-browser.cjs
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),shots=path.join(root,'evidence/r4-shots');fs.mkdirSync(shots,{recursive:true});
+const BASE=process.env.R4_BASE,ACC=JSON.parse(fs.readFileSync(process.env.R4_ACCOUNTS,'utf8'));
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true});const checks=[],errors=[],external=[],csp=[];
+const ctx=await b.newContext({viewport:{width:1920,height:1080},acceptDownloads:true});
+ctx.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:'))external.push(r.url());});
+await ctx.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>{(window.__v=window.__v||[]).push(e.violatedDirective)}));
+const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/Content Security Policy/i.test(m.text()))csp.push(m.text().slice(0,120));});
+const check=async(name,fn)=>{const d=await fn();checks.push({name,passed:true,detail:d??null});console.log('PASS',name);};
+const shot=n=>page.screenshot({path:path.join(shots,n)});
+const status=()=>page.locator('#console-status').innerText();
+const yes=async()=>{await page.locator('#confirm-dialog').waitFor({state:'visible'});await page.locator('#confirm-ok').click();await page.locator('#confirm-dialog').waitFor({state:'hidden'});};
+const login=async(u,pw=ACC[u])=>{await page.goto(BASE+'/app/');await page.locator('#login-view').waitFor({state:'visible'});await page.fill('#login-user',u);await page.fill('#login-pass',pw);await page.click('#login-submit');};
+const tab=async t=>{await page.click(`#console-nav [data-tab="${t}"]`);await page.waitForTimeout(250);};
+const logout=async()=>{await page.click('#logout');await page.locator('#login-view').waitFor({state:'visible'});};
+try{
+ await check('未登录只显示登录页；密码错误有提示',async()=>{await login('manager','wrong-password-x');await page.locator('#login-msg',{hasText:'不正确'}).waitFor();assert.equal(await page.locator('main').isHidden(),true);await shot('r4-00-login.png');});
+ await check('报价主管登录：报价单列表（含两份模拟报价）',async()=>{await login('manager');await page.locator('#console-pane h2',{hasText:'报价单'}).waitFor();const t=await page.locator('#console-pane tbody').innerText();assert.match(t,/江城灵感日/);assert.match(t,/13218\.70/);assert.match(t,/面积测算/);await shot('r4-01-quotes.png');});
+ await check('打开历史版本到编辑器，修改后保存为第 2 版，旧版保留',async()=>{await page.locator('#console-pane tr',{hasText:'江城灵感日'}).locator('button').click();await page.locator('#console-pane h2',{hasText:'报价 #1'}).waitFor();
+  await page.locator('#console-pane tbody tr').first().locator('button',{hasText:'打开'}).click();await page.locator('#server-bar strong',{hasText:'报价 #1'}).waitFor();assert.equal(await page.locator('#total').innerText(),'13218.70');
+  await page.locator('#items tbody tr:nth-child(1) [data-field="width"]').fill('7.2');assert.equal(await page.locator('#issue-count').innerText(),'5');await page.fill('#srv-note','P01-01 宽度改为 7.2');await page.click('#srv-save');
+  await page.locator('#console-status',{hasText:'第 2 版'}).waitFor();await page.locator('#server-bar').scrollIntoViewIfNeeded();await shot('r4-02-editor-saved-version.png');
+  await tab('quotes');await page.locator('#console-pane tr',{hasText:'江城灵感日'}).locator('button').click();await page.locator('#console-pane h2',{hasText:'报价 #1'}).waitFor();const rows=await page.locator('#console-pane tbody tr').count();assert.equal(rows,2);});
+ await check('历史版本可再次导出 Excel',async()=>{const dl=page.waitForEvent('download');await page.locator('#console-pane tbody tr').nth(1).locator('button',{hasText:'导出 Excel'}).click();const f=await dl;assert.match(f.suggestedFilename(),/\.xlsx$/);assert.equal(await page.locator('#total').innerText(),'13218.70');return f.suggestedFilename();});
+ await check('面积测算：入口 12×8 米 → 地毯 4×25.2 米、导视牌 2 件等，计入服务费与运输费',async()=>{await tab('estimate');await page.click('#run-estimate');await page.locator('#estimate-result .est-total').waitFor();
+  const notes=await page.locator('#estimate-result .est-notes').innerText();assert.match(notes,/按宽 4 米铺设需长 25\.2 米/);assert.match(notes,/2 件（按最少数量）/);const tot=await page.locator('#estimate-result .est-total').innerText();assert.match(tot,/安装搭建服务费/);assert.match(tot,/运输费 300/);await shot('r4-03-estimate.png');return tot.split('\n')[1];});
+ await check('测算结果打开为报价并另存为新报价',async()=>{await page.click('#est-open');await page.locator('#server-bar strong',{hasText:'新报价'}).waitFor();assert.equal(await page.locator('#issue-count').innerText(),'0');await page.fill('#srv-title','浏览器测试 · 面积测算报价（模拟）');await page.click('#srv-save-new');await page.locator('#console-status',{hasText:'已保存为报价 #'}).waitFor();});
+ await check('物料库：修改导视牌单价并记录原因，变更记录可查',async()=>{await tab('materials');await page.locator('#console-pane tr',{hasText:'导视牌'}).first().locator('button',{hasText:'编辑'}).click();await page.locator('[data-mf="price"]').fill('40');await page.locator('[data-mf="reason"]').fill('供应商调价（模拟）');await page.click('#mf-save');
+  await page.locator('#console-status',{hasText:'物料已保存'}).waitFor();await page.locator('#console-pane tr',{hasText:'导视牌'}).first().locator('button',{hasText:'变更记录'}).click();await page.locator('#material-form h3',{hasText:'变更记录'}).waitFor();const h=await page.locator('#material-form').innerText();assert.match(h,/38 → 40/);assert.match(h,/供应商调价/);await shot('r4-04-materials.png');});
+ await check('AI 检索：只保留一年内且有来源的参考，人工采纳后才改单价',async()=>{await page.locator('#material-form button',{hasText:'关闭'}).click();await page.locator('#console-pane tr',{hasText:'迎宾地毯'}).locator('button',{hasText:'AI 检索'}).click();await page.fill('#ai-urls','');await page.click('#ai-run');await page.locator('#console-pane h2',{hasText:'AI 价格参考'}).waitFor();
+  const card=page.locator('.ai-ref').first();assert.match(await card.innerText(),/已剔除 1 条/);assert.match(await card.innerText(),/2026-10-15/);await shot('r4-05-ai-reference.png');
+  await card.locator('input').fill('21.5');await card.locator('button',{hasText:'人工确认采纳'}).click();await page.locator('#console-status',{hasText:'已采纳'}).waitFor();await tab('materials');assert.match(await page.locator('#console-pane tr',{hasText:'迎宾地毯'}).innerText(),/21\.5/);});
+ await check('公司参数：服务费率改 10% 保存为新版本，历史显示改动',async()=>{await tab('params');await page.locator('[data-param="serviceFeeRate"]').fill('10');await page.click('#params-save');await page.locator('#console-status',{hasText:'第 2 版'}).waitFor();assert.match(await page.locator('#console-pane').innerText(),/安装搭建服务费率 % 8→10/);await shot('r4-06-params.png');});
+ await check('报价编辑“套用最新物料库与公司参数”按新单价和 10% 服务费重算',async()=>{await tab('quotes');await page.locator('#console-pane tr',{hasText:'浏览器测试'}).locator('button').click();await page.locator('#console-pane tbody tr').first().locator('button',{hasText:'打开'}).click();await page.locator('#server-bar').waitFor();
+  await page.click('#srv-apply');await page.locator('#status',{hasText:'公司参数第'}).waitFor();const s=await page.locator('#status').innerText();assert.match(s,/公司参数第 2 版/);assert.match(s,/物料小计 [\d.]+ 元/);assert.match(s,/10%/);return s;});
+ await logout();
+ await check('报价员：看不到账号与操作记录，参数只读，物料不可编辑，只看到自己的报价',async()=>{await login('estimator');await page.locator('#console-pane h2',{hasText:'报价单'}).waitFor();
+  assert.equal(await page.locator('#console-nav [data-tab="users"]').isHidden(),true);assert.equal(await page.locator('#console-nav [data-tab="audit"]').isHidden(),true);assert.doesNotMatch(await page.locator('#console-pane tbody').innerText(),/浏览器测试/);
+  await tab('params');assert.equal(await page.locator('[data-param="taxRate"]').isDisabled(),true);await tab('materials');assert.equal(await page.locator('#console-pane button',{hasText:'编辑'}).count(),0);});
+ await logout();
+ await check('评审账号（只读）：可看全部报价与操作记录，不能保存',async()=>{await login('judge');await page.locator('#console-pane h2',{hasText:'报价单'}).waitFor();assert.match(await page.locator('#console-pane tbody').innerText(),/浏览器测试/);
+  await page.locator('#console-pane tr',{hasText:'江城灵感日'}).locator('button').click();await page.locator('#console-pane tbody tr').first().locator('button',{hasText:'打开查看'}).click();await page.locator('#server-bar').waitFor();assert.equal(await page.locator('#srv-save').count(),0);assert.equal(await page.locator('#srv-save-new').count(),0);
+  await tab('audit');assert.match(await page.locator('#console-pane').innerText(),/采纳 AI 参考价/);});
+ await logout();
+ await check('管理员：角色权限表、新增账号',async()=>{await login('admin');await tab('users');await page.locator('#console-pane h3',{hasText:'角色权限'}).waitFor();const inputs=page.locator('#console-pane .form-card input');await inputs.nth(0).fill('estimator2');await inputs.nth(1).fill('报价员二');await inputs.nth(2).fill('estimator2-pass');
+  await page.locator('#console-pane .form-card button',{hasText:'新增'}).click();await page.locator('#console-status',{hasText:'已新增账号'}).waitFor();await shot('r4-07-users-roles.png');await tab('audit');await shot('r4-08-audit.png');});
+ await check('无 CSP 拦截、页面错误或外部请求',async()=>{assert.deepEqual([...csp,...errors,...external,...await page.evaluate(()=>window.__v||[])],[]);});
+}catch(e){checks.push({name:'FAILED',passed:false,detail:String(e.message).slice(0,500)});console.log('FAIL',e.message.slice(0,500));await shot('r4-fail.png').catch(()=>{});process.exitCode=1;}
+fs.writeFileSync(path.join(root,'evidence/r4-browser-results.json'),JSON.stringify({checks,errors,csp,external},null,1));console.log(checks.filter(c=>c.passed).length+'/'+checks.length);await b.close();})();

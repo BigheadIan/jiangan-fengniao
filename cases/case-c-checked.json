@@ -1,0 +1,106 @@
+{
+  "format": "saig27-quote",
+  "schemaVersion": 1,
+  "quote": {
+    "name": "冬日纸艺展 · 全新虚构案例 C-027",
+    "taxMode": "exclusive",
+    "taxRate": "9",
+    "claimedTax": "74.12",
+    "claimedTotal": "897.65",
+    "claimedUpper": "捌佰玖拾柒元陆角伍分",
+    "prices": [
+      {
+        "material": "展区地毯",
+        "unit": "㎡",
+        "price": "29.80"
+      },
+      {
+        "material": "木质画架",
+        "unit": "件",
+        "price": "67.35"
+      },
+      {
+        "material": "灯带展板",
+        "unit": "㎡",
+        "price": "18.55"
+      },
+      {
+        "material": "桌面标识",
+        "unit": "件",
+        "price": "12.08"
+      }
+    ],
+    "points": [
+      {
+        "id": "P01",
+        "material": "展区地毯",
+        "width": "3.125",
+        "height": "1.6",
+        "qty": "2"
+      },
+      {
+        "id": "P02",
+        "material": "木质画架",
+        "width": "",
+        "height": "",
+        "qty": "4"
+      },
+      {
+        "id": "P03",
+        "material": "灯带展板",
+        "width": "1.375",
+        "height": "2.4",
+        "qty": "3"
+      },
+      {
+        "id": "P04",
+        "material": "桌面标识",
+        "width": "",
+        "height": "",
+        "qty": "6"
+      }
+    ],
+    "items": [
+      {
+        "pointId": "P01",
+        "material": "展区地毯",
+        "unit": "㎡",
+        "width": "3.125",
+        "height": "1.6",
+        "qty": "2",
+        "price": "29.80",
+        "claimedAmount": "298.00"
+      },
+      {
+        "pointId": "P02",
+        "material": "木质画架",
+        "unit": "件",
+        "width": "",
+        "height": "",
+        "qty": "4",
+        "price": "67.35",
+        "claimedAmount": "269.40"
+      },
+      {
+        "pointId": "P03",
+        "material": "灯带展板",
+        "unit": "㎡",
+        "width": "1.375",
+        "height": "2.4",
+        "qty": "3",
+        "price": "18.55",
+        "claimedAmount": "183.65"
+      },
+      {
+        "pointId": "P04",
+        "material": "桌面标识",
+        "unit": "件",
+        "width": "",
+        "height": "",
+        "qty": "6",
+        "price": "12.08",
+        "claimedAmount": "72.48"
+      }
+    ]
+  }
+}
